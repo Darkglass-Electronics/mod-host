@@ -6592,11 +6592,12 @@ int effects_pre_run_multi(int reset, int param_count, const flushed_param_t *par
                     port->hints |= HINT_SHOULD_UPDATE;
 #endif
                 }
-                if (effect->reset_index >= 0 && reset != 0)
-                {
-                    port = effect->ports[effect->reset_index];
-                    port->prev_value = *(port->buffer) = reset;
-                }
+            }
+            
+            if (effect->reset_index >= 0 && reset != 0)
+            {
+                port = effect->ports[effect->reset_index];
+                port->prev_value = *(port->buffer) = reset;
             }
 
             if (effect->jack_activated && ((effect->hints & HINT_IS_LIVE) != 0 || g_processing_enabled))
